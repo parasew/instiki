@@ -4,6 +4,7 @@ Rails.application.configure do
   config.consider_all_requests_local = false
   config.action_controller.perform_caching = true
   config.action_view.cache_template_loading = true
+  config.log_level = :info
 
   # Rotate the log file (25 files, 1 MB each); on Heroku, write to STDOUT.
   config.logger = ENV["HEROKU_POSTGRESQL_NAVY_URL"] \
@@ -11,5 +12,5 @@ Rails.application.configure do
     : Logger.new(Rails.root.join('log', "#{Rails.env}.log"), 25, 1024000)
 
   # URL for Tikz server (uncomment to enable Tikz rendering)
-  #ENV['tikz_server'] = 'http://localhost:9292/'
+  ENV['tikz_server'] = 'http://localhost:9292/'
 end
