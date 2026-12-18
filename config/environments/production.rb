@@ -12,5 +12,5 @@ Rails.application.configure do
     : Logger.new(Rails.root.join('log', "#{Rails.env}.log"), 25, 1024000)
 
   # URL for Tikz server (uncomment to enable Tikz rendering)
-  ENV['tikz_server'] = 'http://localhost:9292/'
+  #ENV['tikz_server'] = 'http://localhost:9292/'
 end
