@@ -116,7 +116,9 @@ require 'itex_stringsupport'
   def cached_content(page)
     cache = File.join(Rails.root, 'tmp', 'cache', "#{page.web.name}_#{CGI.escape(page.name)}.cache")
     result = if File.exist?(cache)
-      content = File.open(cache, 'r').readlines.join
+      f = File.open(cache, 'r')
+      content = f.readlines.join
+      f.close
       File.delete(cache)
       content.html_safe
     else
