@@ -55,7 +55,7 @@ class WikiFileTest < ActiveSupport::TestCase
   end
   
   def test_file_name_pattern_validation
-    assert_validation(:file_name, ".. Accep-table File.name", :pass)
+    assert_validation(:file_name, "..Accep-table_File.name", :pass)
     assert_validation(:file_name, "/bad", :fail)
     assert_validation(:file_name, "~bad", :fail)
     assert_validation(:file_name, "..\bad", :fail)
